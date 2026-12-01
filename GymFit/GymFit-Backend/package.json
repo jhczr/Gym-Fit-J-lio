@@ -1,0 +1,32 @@
+{
+  "name": "gymfit-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API do GymFit (Express + Prisma 7 + PostgreSQL)",
+  "scripts": {
+    "dev": "tsx watch app/server.ts",
+    "start": "tsx app/server.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "seed": "tsx prisma/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "prisma": "^7.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,48 @@
+// Modelo de dados — só o que as telas Histórico e Perfil precisam.
+// (A URL do banco fica em prisma.config.ts, formato do Prisma 7.)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Perfil {
+  aluno
+  instrutor
+}
+
+// Tabela "usuarios" — usada pela tela Perfil.
+model Usuario {
+  id           Int       @id @default(autoincrement())
+  nome         String
+  email        String    @unique
+  senha_hash   String
+  perfil       Perfil    @default(aluno)
+  plano        String?
+  instrutor_id Int?
+  instrutor    Usuario?  @relation("InstrutorAlunos", fields: [instrutor_id], references: [id], onDelete: SetNull)
+  alunos       Usuario[] @relation("InstrutorAlunos")
+  criado_em    DateTime  @default(now())
+
+  historico Historico[]
+
+  @@map("usuarios")
+}
+
+// Tabela "historico" — treinos já concluídos pelo aluno (tela Histórico).
+model Historico {
+  id                Int      @id @default(autoincrement())
+  aluno_id          Int
+  aluno             Usuario  @relation(fields: [aluno_id], references: [id], onDelete: Cascade)
+  nome_treino       String
+  data              DateTime @default(now())
+  duracao_min       Int
+  exercicios_feitos Int      @default(0)
+  exercicios_total  Int      @default(0)
+
+  @@map("historico")
+}
